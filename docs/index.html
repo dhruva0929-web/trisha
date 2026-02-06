@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🔒 Valentine’s Week</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div class="brand">💘 Valentine’s Week Surprise</div>
+        <div class="pill">🔒 Locked</div>
+      </div>
+
+      <h1>Enter the secret date 💌</h1>
+      <p class="muted">
+        Format: <b>DD-MM-YYYY</b><br>
+        Example: <b>14-02-2026</b>
+      </p>
+
+      <input id="dateInput" placeholder="DD-MM-YYYY" />
+      <button id="unlockBtn">Unlock 🎁</button>
+
+      <p class="muted" style="font-size:13px;margin-top:10px;">
+        Unlock once → all Valentine pages open on this device 💖
+      </p>
+
+      <hr />
+
+      <div class="nav">
+        <a href="rose.html">Rose Day</a>
+        <a href="propose.html">Propose Day</a>
+        <a href="chocolate.html">Chocolate Day</a>
+        <a href="teddy.html">Teddy Day</a>
+        <a href="promise.html">Promise Day</a>
+        <a href="hug.html">Hug Day</a>
+        <a href="kiss.html">Kiss Day</a>
+        <a href="valentine.html">Valentine’s Day</a>
+      </div>
+
+      <div class="footer">Made with ❤️ just for you</div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // If already unlocked, go directly to Rose Day
+    if (isUnlocked()) {
+      window.location.href = "rose.html";
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const input = document.getElementById("dateInput").value;
+      const result = unlockWithDate(input);
+
+      if(result.ok){
+        window.location.href = "rose.html";
+      } else if(result.error === "FORMAT"){
+        alert("Please use DD-MM-YYYY format 😊");
+      } else {
+        alert("Wrong date 😄 Try again!");
+      }
+    });
+
+    document.getElementById("dateInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("unlockBtn").click();
+    });
+  </script>
+</body>
+</html>

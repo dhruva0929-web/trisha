@@ -1,0 +1,126 @@
+:root{
+  --bg1:#ff9a9e;
+  --bg2:#fad0c4;
+  --card:#ffffff;
+  --text:#222;
+  --muted:#666;
+  --accent:#ff6f91;
+  --shadow:0 18px 45px rgba(0,0,0,0.18);
+  --r:20px;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  color:var(--text);
+}
+.wrap{ width:100%; max-width:920px; }
+.card{
+  background: rgba(255,255,255,0.85);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding:24px;
+}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.brand{
+  font-weight:800;
+  letter-spacing:0.2px;
+}
+.pill{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.10);
+  color:var(--muted);
+}
+h1{ margin:0 0 6px; font-size: clamp(22px, 3vw, 34px); }
+p{ margin:10px 0; line-height:1.55; }
+.muted{ color:var(--muted); }
+hr{ border:0; height:1px; background:#eee; margin:16px 0; }
+
+.nav{
+  display:flex; flex-wrap:wrap; gap:8px;
+  margin:12px 0 6px;
+}
+.nav a{
+  text-decoration:none;
+  font-size:13px;
+  padding:8px 10px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,0.10);
+  background: rgba(255,255,255,0.80);
+  color:var(--text);
+}
+.nav a:hover{ filter: brightness(0.98); }
+
+input{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(0,0,0,0.15);
+  outline:none;
+  font-size:15px;
+}
+input:focus{
+  border-color: rgba(255,111,145,0.8);
+  box-shadow: 0 0 0 4px rgba(255,111,145,0.18);
+}
+button{
+  cursor:pointer;
+  width:100%;
+  margin-top:12px;
+  padding:12px 14px;
+  border:none;
+  border-radius:14px;
+  background: var(--accent);
+  color:white;
+  font-size:16px;
+}
+button:hover{ filter: brightness(0.98); }
+
+.photo{
+  margin-top:12px;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,0.10);
+  background: rgba(255,255,255,0.75);
+}
+.photo img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  display:block;
+}
+@media (max-width:540px){
+  .photo img{ height:240px; }
+}
+
+.gifts{
+  margin-top:10px;
+  text-align:left;
+  padding:12px;
+  border-radius:16px;
+  background: rgba(255, 243, 246, 0.9);
+  border:1px dashed rgba(255,111,145,0.9);
+}
+.gifts b{ display:block; margin-bottom:6px; }
+
+.footer{
+  margin-top:14px;
+  font-size:13px;
+  color:var(--muted);
+  text-align:center;
+}
